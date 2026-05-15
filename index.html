@@ -1,0 +1,1520 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0e1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<title>School Adventure Guild</title>
+<style>
+/* ── Reset & Base ─────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  min-height:100vh;min-height:100dvh;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans Thai',
+    'Noto Sans',Roboto,'Helvetica Neue',Arial,sans-serif;
+  font-size:16px;line-height:1.5;
+  background:#0a0e1a;color:#e2e8f0;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+
+/* ── CSS Variables ────────────────────────────────── */
+:root{
+  --bg:#0a0e1a;--card:#131a2e;--card2:#1a2340;
+  --accent:#6c5ce7;--accent2:#a855f7;--gold:#fbbf24;
+  --text:#e2e8f0;--muted:#94a3b8;--success:#22c55e;
+  --danger:#ef4444;--warn:#f59e0b;--border:#2d3a5c;
+  /* Safe area (iPhone notch / Dynamic Island) */
+  --sat:env(safe-area-inset-top,0px);
+  --sab:env(safe-area-inset-bottom,0px);
+  --sal:env(safe-area-inset-left,0px);
+  --sar:env(safe-area-inset-right,0px);
+  /* Spacing scale */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;
+  /* Radius */
+  --r1:6px;--r2:10px;--r3:12px;--r4:16px;
+  /* Font sizes */
+  --fxs:11px;--fsm:13px;--fmd:15px;--flg:18px;--fxl:22px;--f2xl:28px;
+  /* Mobile nav height */
+  --mnav:56px;
+}
+
+/* ── Scrollbar (WebKit) ───────────────────────────── */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
+
+/* ── Cards ────────────────────────────────────────── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r3)}
+.card2{background:var(--card2);border:1px solid var(--border);border-radius:var(--r2)}
+.glow{box-shadow:0 0 22px rgba(108,92,231,.3)}
+
+/* ── Buttons ──────────────────────────────────────── */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:10px 20px;border-radius:var(--r1);font-weight:600;cursor:pointer;
+  border:none;font-family:inherit;font-size:var(--fmd);
+  white-space:nowrap;text-decoration:none;
+  transition:opacity .15s,transform .15s,background .15s;
+  -webkit-user-select:none;user-select:none;
+  touch-action:manipulation; /* prevent 300ms delay */
+  min-height:44px; /* iOS min tap target */
+}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none!important;pointer-events:none}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+.btn-primary:not(:disabled):active{opacity:.8;transform:scale(.97)}
+@media(hover:hover){.btn-primary:not(:disabled):hover{opacity:.85;transform:translateY(-1px)}}
+.btn-gold{background:linear-gradient(135deg,#f59e0b,var(--gold));color:#1a1a2e}
+.btn-gold:not(:disabled):active{opacity:.8;transform:scale(.97)}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-success{background:var(--success);color:#fff}
+.btn-outline{background:transparent;border:1.5px solid var(--accent);color:var(--accent)}
+@media(hover:hover){.btn-outline:hover{background:var(--accent);color:#fff}}
+.btn-sm{padding:7px 14px;font-size:var(--fsm);min-height:36px}
+
+/* ── Inputs ───────────────────────────────────────── */
+.input{
+  display:block;width:100%;
+  background:#0d1225;border:1.5px solid var(--border);border-radius:var(--r1);
+  padding:11px 14px;color:var(--text);font-size:16px; /* 16px prevents iOS zoom */
+  font-family:inherit;outline:none;
+  transition:border-color .2s;
+  -webkit-appearance:none;appearance:none;
+}
+.input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(108,92,231,.15)}
+textarea.input{resize:vertical;min-height:88px;line-height:1.5}
+select.input{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2394a3b8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;
+  padding-right:36px;cursor:pointer;
+}
+
+/* ── Progress Bars ────────────────────────────────── */
+.bar{height:8px;background:#1e293b;border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;transition:width .6s ease;
+          background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.bar-exp{background:linear-gradient(90deg,var(--success),#4ade80)}
+
+/* ── Badges ───────────────────────────────────────── */
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:var(--fxs);font-weight:700;line-height:1.4}
+.rE{background:#475569;color:#e2e8f0}.rD{background:#3b82f6;color:#fff}
+.rC{background:#22c55e;color:#fff}.rB{background:#f59e0b;color:#1a1a2e}
+.rA{background:#ef4444;color:#fff}.rS{background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff}
+
+/* ── Quest Types ──────────────────────────────────── */
+.qt{font-size:var(--fxs);padding:3px 9px;border-radius:99px;font-weight:700;line-height:1.4}
+.daily{background:rgba(59,130,246,.15);color:#60a5fa}
+.learning{background:rgba(168,85,247,.15);color:#c084fc}
+.challenge{background:rgba(239,68,68,.15);color:#f87171}
+.social{background:rgba(34,197,94,.15);color:#4ade80}
+
+/* ── Tabs (horizontal scroll) ─────────────────────── */
+.tabs{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;
+      scrollbar-width:none;border-bottom:1px solid var(--border);flex-shrink:0}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:12px 18px;cursor:pointer;border-bottom:2px solid transparent;
+     font-weight:600;color:var(--muted);font-size:var(--fsm);
+     white-space:nowrap;flex-shrink:0;transition:color .15s;
+     -webkit-user-select:none;user-select:none;min-height:44px;
+     display:flex;align-items:center}
+.tab.on{color:var(--gold);border-color:var(--gold)}
+@media(hover:hover){.tab:hover{color:var(--text)}}
+
+/* ── Sidebar Nav ──────────────────────────────────── */
+.nav{
+  padding:10px 14px;border-radius:var(--r1);cursor:pointer;
+  display:flex;align-items:center;gap:10px;font-size:var(--fmd);
+  color:var(--muted);transition:all .15s;
+  -webkit-user-select:none;user-select:none;min-height:44px;
+}
+@media(hover:hover){.nav:hover{background:rgba(108,92,231,.12);color:var(--text)}}
+.nav.on{background:rgba(108,92,231,.15);color:var(--text);border-left:3px solid var(--accent);padding-left:11px}
+
+/* ── Bottom Mobile Nav ────────────────────────────── */
+.m-nav{
+  display:none;position:fixed;bottom:0;left:0;right:0;
+  background:var(--card);border-top:1px solid var(--border);z-index:50;
+  padding-bottom:var(--sab); /* iPhone home indicator */
+}
+.m-tab{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  padding:8px 4px;font-size:10px;color:var(--muted);cursor:pointer;gap:2px;
+  transition:color .15s;-webkit-user-select:none;user-select:none;
+  min-height:calc(var(--mnav) + var(--sab));
+}
+.m-tab.on{color:var(--gold)}
+
+/* ── Modal ────────────────────────────────────────── */
+.overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.75);
+  display:flex;align-items:flex-end;justify-content:center;
+  z-index:200;padding:0;
+  -webkit-overflow-scrolling:touch;
+}
+.modal{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r4) var(--r4) 0 0;
+  padding:var(--s6) var(--s6) calc(var(--s6) + var(--sab));
+  width:100%;max-height:92vh;overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  animation:slideUp .25s ease;
+}
+@keyframes slideUp{from{transform:translateY(60px);opacity:0}to{transform:translateY(0);opacity:1}}
+/* Desktop: centered modal */
+@media(min-width:600px){
+  .overlay{align-items:center;padding:var(--s4)}
+  .modal{border-radius:var(--r4);max-width:520px;max-height:88vh;
+         padding:var(--s6);animation:fIn .2s ease}
+}
+
+/* ── Toast ────────────────────────────────────────── */
+.toast{
+  position:fixed;z-index:300;padding:12px 18px;
+  border-radius:var(--r2);font-weight:600;font-size:var(--fmd);color:#fff;
+  box-shadow:0 4px 20px rgba(0,0,0,.4);
+  animation:sIn .3s ease;max-width:min(320px,calc(100vw - 32px));
+  word-break:break-word;
+  /* Mobile: bottom center */
+  bottom:calc(var(--mnav) + var(--sab) + 12px);
+  left:50%;transform:translateX(-50%);
+}
+@keyframes sIn{from{opacity:0;transform:translateX(-50%) translateY(16px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+/* Desktop: top right */
+@media(min-width:769px){
+  .toast{bottom:auto;top:18px;right:18px;left:auto;transform:none}
+  @keyframes sIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+}
+
+/* ── Splash / Loading ─────────────────────────────── */
+#splash{
+  position:fixed;inset:0;background:var(--bg);z-index:500;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  padding-top:var(--sat);
+}
+.spin{width:44px;height:44px;border:3px solid var(--border);
+      border-top-color:var(--accent);border-radius:50%;
+      animation:rot 1s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+@keyframes fIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.fin{animation:fIn .25s ease}
+
+/* ── Stars ────────────────────────────────────────── */
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.star{position:absolute;background:#fff;border-radius:50%;animation:tw 3s infinite alternate}
+@keyframes tw{0%{opacity:.1}100%{opacity:.5}}
+
+/* ── DB Status Badge ──────────────────────────────── */
+#db{
+  position:fixed;right:12px;z-index:60;padding:5px 10px;border-radius:99px;
+  font-size:10px;font-weight:700;display:flex;align-items:center;gap:4px;cursor:pointer;
+  bottom:calc(var(--mnav) + var(--sab) + 8px);
+}
+@media(min-width:769px){#db{bottom:16px}}
+.db-on{background:rgba(34,197,94,.12);border:1px solid var(--success);color:var(--success)}
+.db-off{background:rgba(239,68,68,.12);border:1px solid var(--danger);color:var(--danger)}
+.db-sync{background:rgba(251,191,36,.12);border:1px solid var(--gold);color:var(--gold)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.pulse{animation:pulse 1s infinite}
+
+/* ── Stat Cards ───────────────────────────────────── */
+.stat{background:linear-gradient(135deg,var(--card),var(--card2));
+      border:1px solid var(--border);border-radius:var(--r3);padding:var(--s4);text-align:center}
+
+/* ── Avatar ───────────────────────────────────────── */
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));flex-shrink:0}
+
+/* ── Table ────────────────────────────────────────── */
+table{width:100%;border-collapse:collapse;font-size:var(--fsm)}
+th,td{padding:10px 12px;text-align:left}
+th{font-size:var(--fxs);color:var(--muted);font-weight:600;border-bottom:1px solid var(--border)}
+td{border-bottom:1px solid rgba(45,58,92,.5);vertical-align:middle}
+
+/* ── Layout Helpers ───────────────────────────────── */
+.flex{display:flex}.fc{flex-direction:column}.f1{flex:1 1 0%;min-width:0}
+.ic{align-items:center}.ib{align-items:flex-start}.jc{justify-content:center}.jb{justify-content:space-between}
+.g2{gap:var(--s2)}.g3{gap:var(--s3)}.g4{gap:var(--s4)}.wrap{flex-wrap:wrap}
+.w100{width:100%}.oa{overflow:auto;-webkit-overflow-scrolling:touch}.ox{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.p3{padding:var(--s3)}.p4{padding:var(--s4)}.p6{padding:var(--s6)}.p8{padding:var(--s8)}
+.px4{padding-left:var(--s4);padding-right:var(--s4)}
+.mb2{margin-bottom:var(--s2)}.mb3{margin-bottom:var(--s3)}.mb4{margin-bottom:var(--s4)}
+.mt2{margin-top:var(--s2)}.mt3{margin-top:var(--s3)}.mt4{margin-top:var(--s4)}
+.ml1{margin-left:var(--s1)}.mxa{margin-left:auto;margin-right:auto}
+.xs{font-size:var(--fxs)}.sm{font-size:var(--fsm)}.lg{font-size:var(--flg)}.xl{font-size:var(--fxl)}
+.bold{font-weight:700}.semi{font-weight:600}
+.tc{text-align:center}.tr{text-align:right}
+.hide{display:none!important}
+.sy2>*+*{margin-top:var(--s2)}.sy3>*+*{margin-top:var(--s3)}
+.cp{cursor:pointer}
+.trunc{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ── Quest Grid ───────────────────────────────────── */
+.quest-grid{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:480px){.quest-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.quest-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1200px){.quest-grid{grid-template-columns:repeat(4,1fr)}}
+
+/* ── Stats Grid ───────────────────────────────────── */
+.stats-grid{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:480px){.stats-grid{grid-template-columns:repeat(4,1fr)}}
+
+/* ── Reward Grid ──────────────────────────────────── */
+.reward-grid{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:480px){.reward-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.reward-grid{grid-template-columns:repeat(4,1fr)}}
+
+/* ── Responsive Breakpoints ───────────────────────── */
+/* Mobile (< 480px) */
+@media(max-width:479px){
+  .sidebar{display:none!important}
+  .m-nav{display:flex!important}
+  .hm{display:none!important}
+  :root{--fmd:14px;--flg:16px;--fxl:20px}
+  .btn{min-height:46px;padding:10px 16px} /* bigger tap targets */
+  .input{font-size:16px} /* prevent iOS zoom */
+}
+/* Tablet portrait (480–767px) */
+@media(min-width:480px) and (max-width:767px){
+  .sidebar{display:none!important}
+  .m-nav{display:flex!important}
+  .hm{display:none!important}
+}
+/* Tablet landscape / small desktop (768px+) */
+@media(min-width:768px){
+  .sidebar{display:flex!important;flex-direction:column}
+  .m-nav{display:none!important}
+  #db{bottom:16px}
+}
+/* Large desktop (1200px+) */
+@media(min-width:1200px){
+  .sidebar{width:240px!important}
+}
+/* Touch device — no hover effects */
+@media(hover:none){
+  .btn:not(:disabled):hover{opacity:1;transform:none}
+  .btn:not(:disabled):active{opacity:.8;transform:scale(.96)}
+}
+/* High contrast / prefers reduced motion */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <div style="font-size:52px">⚔️</div>
+  <div class="spin"></div>
+  <p id="sMsg" style="color:var(--muted);font-size:14px">กำลังโหลด...</p>
+</div>
+
+<div id="app" style="min-height:100vh;position:relative;display:none">
+  <div class="stars" id="stars"></div>
+  <div id="toasts"></div>
+  <div id="modals"></div>
+  <div id="db" class="db-off" onclick="doRefresh()" title="รีเฟรช">
+    <span id="dbDot">●</span><span id="dbLbl">Offline</span>
+  </div>
+  <div id="root" style="position:relative;z-index:1;min-height:100vh"></div>
+</div>
+
+<script>
+// ============================================================
+// SVG ICONS (inline — no CDN)
+// ============================================================
+const I={
+  login:'<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>',
+  reg:'<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>',
+  out:'<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>',
+  send:'<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>',
+  save:'<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>',
+  plus:'<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+  edit:'<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>',
+  del:'<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>',
+  ok:'<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>',
+  x:'<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+  ref:'<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>',
+  csv:'<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+  dash:'<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>',
+  scroll:'<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+  clip:'<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>',
+  users:'<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  gift:'<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><path d="M12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>',
+  cog:'<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+  up:'<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>',
+  usr:'<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+  trophy:'<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="8 21 12 21 16 21"/><line x1="12" y1="17" x2="12" y2="21"/><path d="M7 4H17l-1 7a5 5 0 0 1-10 0L5 4H2"/><path d="M17 4h3l-1 5M7 4H4l1 5"/></svg>'
+};
+function ic(k,s){s=s||16;return (I[k]||'').replace(/width="\d+"/,`width="${s}"`).replace(/height="\d+"/,`height="${s}"`);}
+
+// ============================================================
+// JSONP API — ไม่มีปัญหา CORS เลย
+// ============================================================
+// ========================================================
+// ⚙️  ตั้งค่า GAS URL ที่นี่ — ใส่ครั้งเดียว ทุก device ใช้ได้เลย
+// ========================================================
+const HARDCODED_URL = ''; // <-- วาง URL ของคุณที่นี่ เช่น 'https://script.google.com/macros/s/xxx/exec'
+// ========================================================
+let GAS_URL = HARDCODED_URL || localStorage.getItem('sag_url') || '';
+// sync กลับ localStorage ถ้ามี hardcoded URL
+if (HARDCODED_URL) localStorage.setItem('sag_url', HARDCODED_URL);
+let _cbId = 0;
+
+function gasCall(params) {
+  // ใช้ JSONP ผ่าน script tag (รองรับ GAS redirect, ไม่มี CORS issue)
+  return new Promise(function(resolve, reject) {
+    if (!GAS_URL) { reject(new Error('ยังไม่ได้ตั้งค่า GAS URL')); return; }
+    var cbName = '__sag_cb_' + (++_cbId) + '_' + Math.floor(Math.random()*9999);
+    var done = false;
+    var timer = setTimeout(function() {
+      cleanup();
+      reject(new Error('Timeout 25s — ตรวจสอบว่า Deploy GAS ใหม่แล้วและ Access=Anyone'));
+    }, 25000);
+    function cleanup() {
+      done = true;
+      clearTimeout(timer);
+      delete window[cbName];
+      var el = document.getElementById(cbName);
+      if (el) el.parentNode && el.parentNode.removeChild(el);
+    }
+    window[cbName] = function(data) {
+      if (done) return;
+      cleanup();
+      resolve(data);
+    };
+    var qs = Object.keys(params).map(function(k) {
+      return encodeURIComponent(k) + '=' + encodeURIComponent(String(params[k]));
+    }).join('&') + '&callback=' + cbName;
+    var script = document.createElement('script');
+    script.id = cbName;
+    // GAS จะ redirect — script tag ตาม redirect ได้เอง
+    script.src = GAS_URL + '?' + qs;
+    script.onerror = function() {
+      if (done) return;
+      cleanup();
+      // Fallback: ลอง fetch ธรรมดา (สำหรับ browser ที่ block script redirect)
+      fetch(GAS_URL + '?' + qs.replace('&callback=' + cbName, '&callback=_dummy'), {
+        method: 'GET', redirect: 'follow', mode: 'no-cors'
+      }).then(function() {
+        reject(new Error('GAS URL ถูกต้องแต่ browser บล็อก — ต้องใช้งานผ่าน Netlify URL ไม่ใช่ file://'));
+      }).catch(function() {
+        reject(new Error('เชื่อมต่อ GAS ไม่ได้ — ตรวจสอบ URL และ Deploy ใหม่'));
+      });
+    };
+    (document.head || document.documentElement).appendChild(script);
+  });
+}
+
+async function api(params) {
+  if (!GAS_URL) throw new Error('ยังไม่ได้ตั้งค่า GAS URL');
+  setDb('sync');
+  try {
+    const r = await gasCall(params);
+    setDb('on');
+    return r;
+  } catch(e) {
+    setDb('off');
+    throw e;
+  }
+}
+
+// ============================================================
+// STATE
+// ============================================================
+const S = {
+  page: 'login',
+  user: null, role: null,
+  tTab: 'overview', sTab: 'quests',
+  users:[], quests:[], subs:[], rewards:[],
+  cfg:{ appTitle:'School Adventure Guild', enableRewards:true, enableRanking:true, expMultiplier:1 }
+};
+
+// ============================================================
+// UTILS
+// ============================================================
+function setDb(st){
+  const b=document.getElementById('db'),d=document.getElementById('dbDot'),l=document.getElementById('dbLbl');
+  if(!b)return; b.className='';
+  if(st==='on'){b.id='db';b.className='db-on';l.textContent='🟢 Sheets';d.classList.remove('pulse');}
+  if(st==='off'){b.id='db';b.className='db-off';l.textContent='🔴 Offline';d.classList.remove('pulse');}
+  if(st==='sync'){b.id='db';b.className='db-sync';l.textContent='⏳ Syncing';d.classList.add('pulse');}
+}
+function toast(msg,t){
+  const c=document.getElementById('toasts');
+  const el=document.createElement('div');el.className='toast';
+  el.style.background=t==='err'?'#dc2626':t==='warn'?'#d97706':'#16a34a';
+  el.textContent=msg;c.appendChild(el);setTimeout(()=>el.remove(),3500);
+}
+function modal(html){document.getElementById('modals').innerHTML='<div class="overlay" onclick="if(event.target===this)closeModal()"><div class="modal fin">'+html+'</div></div>';}
+function closeModal(){document.getElementById('modals').innerHTML='';}
+function splash(show,msg){
+  const s=document.getElementById('splash'),a=document.getElementById('app');
+  if(show){s.style.display='flex';a.style.display='none';if(msg)document.getElementById('sMsg').textContent=msg;}
+  else{s.style.display='none';a.style.display='block';}
+}
+function jparse(v,def){try{if(Array.isArray(v))return v;return JSON.parse(v||JSON.stringify(def));}catch(_){return def;}}
+function rank(exp){if(exp>=3000)return'S';if(exp>=1500)return'A';if(exp>=700)return'B';if(exp>=300)return'C';if(exp>=100)return'D';return'E';}
+function xpNext(lv){return Math.floor(100*Math.pow(lv,1.5));}
+function normUser(u){
+  u.level=+u.level||1;u.exp=+u.exp||0;u.totalExp=+u.totalExp||0;
+  u.points=+u.points||0;u.score=+u.score||0;
+  u.completedQuests=jparse(u.completedQuests,[]).map(Number);
+  u.avatar=u.avatar||'🧙‍♂️';
+  u.displayName=u.displayName||u.name;
+  delete u.password; // ไม่เก็บ password ใน memory
+  return u;
+}
+function normQuest(q){
+  q.participants=jparse(q.participants,[]);
+  q.exp=+q.exp;q.point=+q.point;q.maxP=+q.maxP;
+  return q;
+}
+const AVT=['🧙‍♂️','⚔️','🛡️','🏹','🧝‍♀️','🦊','🐉','🌟','🎮','🎯','🔮','🗡️'];
+
+// ============================================================
+// BOOT
+// ============================================================
+async function boot(){
+  makeStars();
+  // ตรวจ file:// — JSONP ไม่ทำงาน
+  if (location.protocol === 'file:') {
+    splash(false); S.fileWarning = true; render(); return;
+  }
+
+  // ── โหลด GAS URL จาก config.json (ถ้ามี) ──
+  // วิธีนี้ทำให้ทุก device ได้ URL อัตโนมัติโดยไม่ต้องตั้งค่า
+  if (!GAS_URL) {
+    try {
+      const cfg = await fetch('./config.json').then(r=>r.ok?r.json():null).catch(()=>null);
+      if (cfg && cfg.gasUrl) {
+        GAS_URL = cfg.gasUrl;
+        localStorage.setItem('sag_url', GAS_URL);
+        document.getElementById('dbLbl').textContent = '⏳ Syncing';
+      }
+    } catch(_) {}
+  }
+
+  if (!GAS_URL) { splash(false); render(); return; }
+
+  splash(true, 'กำลังเชื่อมต่อ Google Sheets...');
+  try {
+    const d = await api({action:'getState'});
+    if (d.ok) applyState(d);
+  } catch(e) {
+    console.warn('Boot:', e.message);
+    setDb('off');
+  }
+  splash(false); render();
+}
+
+function applyState(d){
+  if(d.users)       S.users  = d.users.map(normUser);
+  if(d.quests)      S.quests = d.quests.map(normQuest);
+  if(d.submissions) S.subs   = d.submissions.map(s=>{s.id=+s.id;s.questId=+s.questId;return s;});
+  if(d.rewards)     S.rewards= d.rewards;
+  if(d.config)      S.cfg    = d.config;
+}
+
+async function doRefresh(){
+  if(!GAS_URL){toast('กรุณาตั้งค่า GAS URL ก่อน','warn');return;}
+  try{
+    const d=await api({action:'getState'});
+    if(d.ok){
+      applyState(d);
+      if(S.user&&S.role==='student'){
+        const f=S.users.find(u=>u.name===S.user.name);
+        if(f) S.user=normUser(f);
+      }
+      toast('รีเฟรชแล้ว ✅');render();
+    }
+  }catch(e){toast('เชื่อมต่อไม่ได้: '+e.message,'err');}
+}
+
+// ============================================================
+// RENDER
+// ============================================================
+function render(){
+  const root=document.getElementById('root');
+  if(!root) return;
+  if(S.page==='login')        {root.innerHTML=renderLogin();    bindLogin();}
+  else if(S.page==='reg')     {root.innerHTML=renderReg();      bindReg();}
+  else if(S.role==='teacher') {root.innerHTML=renderTeacher();  bindTeacher();}
+  else if(S.role==='student') {root.innerHTML=renderStudent();  bindStudent();}
+  else                        {S.page='login';root.innerHTML=renderLogin(); bindLogin();} // fallback
+}
+
+// ============================================================
+// AUTH PAGES
+// ============================================================
+function renderLoginBanner() {
+  if (location.protocol === 'file:') {
+    return '<div class="card2 p3 mb4 xs" style="color:#f87171;border-color:#ef4444;text-align:left">' +
+      '🚫 <strong>เปิดจาก file:// ไม่ได้</strong> — ต้องใช้งานผ่าน Netlify URL<br>' +
+      '<span style="color:var(--muted)">ไปที่ <strong style="color:#fff">https://your-site.netlify.app</strong></span>' +
+      '</div>';
+  }
+  if (!GAS_URL) {
+    return '<div class="card2 p3 mb4 xs" style="color:var(--gold);border-color:var(--gold);text-align:left">' +
+      '⚠️ ยังไม่ได้ตั้งค่า GAS URL — <span class="cp" style="text-decoration:underline;color:var(--gold)" onclick="showUrlSetup()">ตั้งค่าตอนนี้</span>' +
+      '</div>';
+  }
+  return '';
+}
+
+function renderLogin(){
+  const noUrl=!GAS_URL;
+  return `<div style="min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:var(--s4);padding-top:calc(var(--sat) + var(--s4))">
+  <div class="card glow fin tc" style="width:100%;max-width:400px;padding:clamp(24px,6vw,40px)">
+    <div style="font-size:clamp(44px,12vw,60px);margin-bottom:12px;line-height:1">⚔️</div>
+    <h1 style="font-size:clamp(18px,5vw,24px);font-weight:700;margin-bottom:6px;background:linear-gradient(135deg,var(--accent),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.3">${S.cfg.appTitle||'School Adventure Guild'}</h1>
+    <p class="sm mb4" style="color:var(--muted)">เข้าสู่ระบบเพื่อเริ่มผจญภัย</p>
+    <div id="loginWrap" style="text-align:left" class="sy3">
+      <div>
+        <label class="xs semi" style="display:block;color:var(--muted);margin-bottom:6px">Username</label>
+        <input class="input" id="lUser" placeholder="ชื่อผู้ใช้" autocomplete="username" enterkeyhint="next">
+      </div>
+      <div>
+        <label class="xs semi" style="display:block;color:var(--muted);margin-bottom:6px">Password</label>
+        <input class="input" id="lPass" type="password" placeholder="รหัสผ่าน" autocomplete="current-password" enterkeyhint="done">
+      </div>
+      <div id="lErr" class="xs hide" style="color:var(--danger);padding:8px;background:rgba(239,68,68,.1);border-radius:6px"></div>
+      <button id="lBtn" class="btn btn-primary w100" style="margin-top:4px" onclick="doLogin()">
+        ${ic('login')} เข้าสู่ระบบ
+      </button>
+    </div>
+    <p class="xs mt3" style="color:var(--muted)">ยังไม่มีบัญชี?
+      <span class="cp semi" style="color:var(--accent)" onclick="S.page='reg';render()">สมัครสมาชิก</span>
+    </p>
+    <div class="mt3 xs" style="color:${GAS_URL?'var(--success)':'var(--danger)'}">
+      ${GAS_URL?'🟢 เชื่อมต่อ Google Sheets แล้ว':'🔴 ยังไม่เชื่อมต่อ'}
+    </div>
+  </div></div>`;
+}
+function bindLogin(){
+  ['lUser','lPass'].forEach(id=>{
+    document.getElementById(id)?.addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+  });
+}
+
+function renderReg(){
+  return `<div style="min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:var(--s4);padding-top:calc(var(--sat) + var(--s4))">
+  <div class="card glow fin tc" style="width:100%;max-width:400px;padding:clamp(24px,6vw,40px)">
+    <div style="font-size:clamp(44px,12vw,60px);margin-bottom:12px;line-height:1">🛡️</div>
+    <h1 style="font-size:clamp(16px,5vw,22px);font-weight:700;margin-bottom:6px">สมัครนักผจญภัย</h1>
+    <p class="sm mb4" style="color:var(--muted)">สร้างตัวละครของคุณ</p>
+    <div id="regWrap" style="text-align:left" class="sy3">
+      <div>
+        <label class="xs semi" style="display:block;color:var(--muted);margin-bottom:6px">Username</label>
+        <input class="input" id="rUser" placeholder="ชื่อผู้ใช้ (2+ ตัวอักษร)" autocomplete="username" enterkeyhint="next">
+      </div>
+      <div>
+        <label class="xs semi" style="display:block;color:var(--muted);margin-bottom:6px">Password</label>
+        <input class="input" id="rPass" type="password" placeholder="รหัสผ่าน (4+ ตัวอักษร)" autocomplete="new-password" enterkeyhint="next">
+      </div>
+      <div>
+        <label class="xs semi" style="display:block;color:var(--muted);margin-bottom:6px">ยืนยัน Password</label>
+        <input class="input" id="rPass2" type="password" placeholder="ยืนยันรหัสผ่าน" autocomplete="new-password" enterkeyhint="done">
+      </div>
+      <div id="rErr" class="xs hide" style="color:var(--danger);padding:8px;background:rgba(239,68,68,.1);border-radius:6px"></div>
+      <button id="rBtn" class="btn btn-gold w100" style="margin-top:4px" onclick="doRegister()">
+        ${ic('reg')} สมัครสมาชิก
+      </button>
+    </div>
+    <p class="xs mt3" style="color:var(--muted)">มีบัญชีแล้ว?
+      <span class="cp semi" style="color:var(--accent)" onclick="S.page='login';render()">เข้าสู่ระบบ</span>
+    </p>
+  </div></div>`;
+}
+function bindReg(){
+  document.getElementById('rPass2')?.addEventListener('keydown',e=>{if(e.key==='Enter')doRegister();});
+}
+
+// ============================================================
+// STUDENT LAYOUT
+// ============================================================
+function renderStudent(){
+  const u=S.user;
+  const en=xpNext(u.level);
+  const ep=Math.min(100,Math.floor(u.exp/en*100));
+  const tabs=[{id:'quests',i:'scroll',l:'เควส'},{id:'submit',i:'up',l:'ส่งงาน'},
+              {id:'rewards',i:'gift',l:'รางวัล'},{id:'profile',i:'usr',l:'โปรไฟล์'},{id:'ranking',i:'trophy',l:'อันดับ'}];
+  let c='';
+  if(S.sTab==='quests')  c=sQuests();
+  if(S.sTab==='submit')  c=sSubmit();
+  if(S.sTab==='rewards') c=sRewards();
+  if(S.sTab==='profile') c=sProfile();
+  if(S.sTab==='ranking') c=sRanking();
+  return `<div style="min-height:100vh;min-height:100dvh;display:flex;flex-direction:column">
+  <header class="flex ic jb px4" style="padding-top:calc(var(--sat) + 10px);padding-bottom:10px;background:var(--card);border-bottom:1px solid var(--border);flex-shrink:0">
+    <div class="flex ic g3">
+      <div class="av" style="width:40px;height:40px;font-size:20px;flex-shrink:0">${u.avatar}</div>
+      <div style="min-width:0">
+        <div class="sm bold trunc" style="max-width:clamp(100px,30vw,200px)">${u.displayName||u.name} <span class="badge r${u.rank} ml1">${u.rank}</span></div>
+        <div class="xs" style="color:var(--muted)">Lv.${u.level} · ${u.exp}/${en} EXP</div>
+        <div class="bar mt2" style="width:clamp(80px,20vw,120px)"><div class="bar-fill bar-exp" style="width:${ep}%"></div></div>
+      </div>
+    </div>
+    <div class="flex ic g2">
+      <div class="tc hm" style="min-width:40px"><div class="bold xs" style="color:var(--gold)">${u.points}</div><div class="xs" style="color:var(--muted)">PT</div></div>
+      <div class="tc hm" style="min-width:40px"><div class="bold xs" style="color:var(--success)">${u.score}</div><div class="xs" style="color:var(--muted)">SC</div></div>
+      <button class="btn btn-sm btn-outline" onclick="doRefresh()" title="รีเฟรช" style="padding:8px">${ic('ref',16)}</button>
+      <button class="btn btn-sm btn-outline" onclick="logout()" title="ออกจากระบบ" style="padding:8px">${ic('out',16)}</button>
+    </div>
+  </header>
+  <div class="tabs" style="background:var(--card)">
+    ${tabs.map(t=>`<div class="tab ${S.sTab===t.id?'on':''}" onclick="S.sTab='${t.id}';render()">${t.l}</div>`).join('')}
+  </div>
+  <div class="f1 oa p4 fin" style="padding-bottom:calc(var(--mnav) + var(--sab) + 16px)">${c}</div>
+  <div class="m-nav flex" style="background:var(--card)">
+    ${tabs.map(t=>`<div class="m-tab ${S.sTab===t.id?'on':''}" onclick="S.sTab='${t.id}';render()">${ic(t.i,20)}<span>${t.l}</span></div>`).join('')}
+  </div>
+  </div>`;
+}
+function bindStudent(){}
+
+function sQuests(){
+  const u=S.user;
+  const doneIds=(u.completedQuests||[]).map(Number);
+  return `<h2 class="bold mb3" style="font-size:clamp(16px,4vw,20px)">📜 เควสที่มี</h2>
+  <div class="quest-grid">
+  ${S.quests.filter(q=>String(q.active).toLowerCase()!=='false').map(q=>{
+    const parts=jparse(q.participants,[]);
+    const joined=parts.map(String).includes(String(u.name));
+    const full=parts.length>=q.maxP;
+    const done=doneIds.includes(Number(q.id));
+    const pend=S.subs.some(s=>String(s.userId)===String(u.name)&&Number(s.questId)===Number(q.id)&&s.status==='pending');
+    let badge='';
+    if(done)badge='<span class="badge" style="background:#16a34a;color:#fff">✅ สำเร็จ</span>';
+    else if(pend)badge='<span class="badge" style="background:#d97706;color:#fff">⏳ รอตรวจ</span>';
+    else if(joined)badge='<span class="badge" style="background:#2563eb;color:#fff">📋 รับแล้ว</span>';
+    return `<div class="card2 p4" style="display:flex;flex-direction:column;gap:8px">
+      <div class="flex jb ic"><span class="qt ${q.type}">${q.type}</span>${badge}</div>
+      <h3 class="sm bold" style="line-height:1.4">${q.title}</h3>
+      <p class="xs" style="color:var(--muted);flex:1;line-height:1.5">${q.desc}</p>
+      <div class="flex g3 xs">
+        <span style="color:#4ade80">+${q.exp} EXP</span>
+        <span style="color:var(--gold)">+${q.point} PT</span>
+        <span style="color:var(--muted);margin-left:auto">👥 ${parts.length}/${q.maxP}</span>
+      </div>
+      <div class="bar"><div class="bar-fill" style="width:${Math.round(parts.length/q.maxP*100)}%"></div></div>
+      ${done?'':joined?`<button class="btn btn-sm btn-primary w100" onclick="S.sTab='submit';render()">ส่งงาน →</button>`:full?`<button class="btn btn-sm btn-outline w100" disabled>เต็มแล้ว</button>`:`<button class="btn btn-sm btn-gold w100" id="aq${q.id}" onclick="doAccept(${q.id})">รับเควส</button>`}
+    </div>`;
+  }).join('')}
+  ${S.quests.filter(q=>String(q.active).toLowerCase()!=='false').length===0?'<p style="color:var(--muted);grid-column:1/-1">ยังไม่มีเควส</p>':''}
+  </div>`;
+}
+
+function sSubmit(){
+  const u=S.user;
+  const doneIds=(u.completedQuests||[]).map(Number);
+  const myQ=S.quests.filter(q=>jparse(q.participants,[]).map(String).includes(String(u.name))&&!doneIds.includes(Number(q.id)));
+  const mySubs=S.subs.filter(s=>String(s.userId)===String(u.name));
+  return `<h2 class="bold mb3" style="font-size:clamp(16px,4vw,20px)">📤 ส่งหลักฐาน</h2>
+  ${myQ.length===0?'<div class="card2 p6 tc"><p style="color:var(--muted)">ยังไม่ได้รับเควส หรือทำสำเร็จหมดแล้ว 🎉</p></div>':
+  `<div class="card2 p4 sy3 mb4">
+    <div>
+      <label class="xs semi" style="display:block;color:var(--muted);margin-bottom:6px">เลือกเควส</label>
+      <select class="input" id="sqId">${myQ.map(q=>`<option value="${q.id}">${q.title}</option>`).join('')}</select>
+    </div>
+    <div>
+      <label class="xs semi" style="display:block;color:var(--muted);margin-bottom:6px">รายละเอียดสิ่งที่ทำ</label>
+      <textarea class="input" id="sqNote" placeholder="อธิบายสิ่งที่ทำ..." enterkeyhint="send"></textarea>
+    </div>
+    <div>
+      <label class="xs semi" style="display:block;color:var(--muted);margin-bottom:6px">🔗 ลิงก์หลักฐาน (ไม่บังคับ)</label>
+      <input class="input" id="sqLink" placeholder="https://drive.google.com/..." type="url" enterkeyhint="done">
+    </div>
+    <div id="sqErr" class="xs hide" style="color:var(--danger);padding:8px;background:rgba(239,68,68,.1);border-radius:6px"></div>
+    <button id="sqBtn" class="btn btn-primary w100" onclick="doSubmit()">${ic('send')} ส่งหลักฐาน</button>
+  </div>`}
+  ${mySubs.length>0?`<h3 class="sm bold mb2 mt4">📋 ประวัติการส่ง</h3>
+  <div class="sy2">${mySubs.slice().reverse().map(s=>{
+    const q=S.quests.find(x=>Number(x.id)===Number(s.questId));
+    const col=s.status==='approved'?'#16a34a':s.status==='rejected'?'#dc2626':'#d97706';
+    const lbl=s.status==='approved'?'✅ อนุมัติ':s.status==='rejected'?'❌ ส่งกลับ':'⏳ รอตรวจ';
+    return `<div class="card2 p3 flex jb ic g2">
+      <div style="min-width:0;flex:1">
+        <div class="sm semi trunc">${q?q.title:'?'}</div>
+        <div class="xs trunc" style="color:var(--muted)">${(s.note||'').substring(0,60)}${(s.note||'').length>60?'...':''}</div>
+        ${s.reviewNote?`<div class="xs mt2" style="color:var(--gold)">💬 ${s.reviewNote}</div>`:''}
+      </div>
+      <span class="badge" style="background:${col};color:#fff;flex-shrink:0">${lbl}</span>
+    </div>`;
+  }).join('')}</div>`:''}`;
+}
+
+function sRewards(){
+  const u=S.user;
+  const on=String(S.cfg.enableRewards).toLowerCase()!=='false';
+  if(!on) return '<div class="card2 p6 tc"><p style="color:var(--muted)">ระบบแลกรางวัลปิดอยู่</p></div>';
+  return `<h2 class="bold mb2" style="font-size:clamp(16px,4vw,20px)">🎁 แลกรางวัล</h2>
+  <p class="sm mb3" style="color:var(--muted)">Points ของคุณ: <strong style="color:var(--gold);font-size:18px">${u.points}</strong></p>
+  <div class="reward-grid">
+  ${S.rewards.map(r=>{
+    const c=u.points>=(+r.cost);
+    return `<div class="card2 p4 tc" style="${c?'box-shadow:0 0 12px rgba(251,191,36,.2);border-color:rgba(251,191,36,.3)':''}">
+      <div style="font-size:clamp(28px,8vw,40px);margin-bottom:8px;line-height:1">${r.icon}</div>
+      <h3 class="sm bold mb1" style="line-height:1.3">${r.name}</h3>
+      <p class="xs mt1" style="color:var(--muted)">+${r.value} Score</p>
+      <p class="bold mt1 mb3" style="color:var(--gold);font-size:16px">${r.cost} PT</p>
+      <button class="btn btn-sm w100 ${c?'btn-gold':'btn-outline'}" ${c?'':'disabled'} onclick="doRedeem(${r.id})">แลก</button>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function sProfile(){
+  const u=S.user;
+  const en=xpNext(u.level);
+  return `<h2 class="bold mb3" style="font-size:clamp(16px,4vw,20px)">👤 โปรไฟล์</h2>
+  <div class="card2 p4" style="max-width:520px">
+    <div class="tc mb4">
+      <div class="av mxa mb3" style="width:clamp(60px,15vw,80px);height:clamp(60px,15vw,80px);font-size:clamp(28px,8vw,40px)">${u.avatar}</div>
+      <div class="flex wrap jc g2 mb2">
+        ${['🧙‍♂️','⚔️','🛡️','🏹','🧝‍♀️','🦊','🐉','🌟','🎮','🎯','🔮','🗡️'].map(a=>`<button class="btn" style="font-size:clamp(20px,5vw,26px);padding:6px;min-height:auto;border-radius:8px;background:${u.avatar===a?'rgba(108,92,231,.3)':'transparent'};border:${u.avatar===a?'1.5px solid var(--accent)':'1.5px solid transparent'}" onclick="doAvatar('${a}')">${a}</button>`).join('')}
+      </div>
+    </div>
+    <div class="sy3">
+      <div>
+        <label class="xs semi" style="display:block;color:var(--muted);margin-bottom:6px">ชื่อที่แสดง</label>
+        <input class="input" id="pName" value="${u.displayName||u.name}">
+      </div>
+      <div>
+        <label class="xs semi" style="display:block;color:var(--muted);margin-bottom:6px">Bio</label>
+        <textarea class="input" id="pBio">${u.bio||''}</textarea>
+      </div>
+      <div id="pErr" class="xs hide" style="color:var(--danger)"></div>
+      <button id="pBtn" class="btn btn-primary" onclick="doProfile()">${ic('save')} บันทึก</button>
+    </div>
+    <div class="stats-grid mt4">
+      <div class="stat"><div style="font-size:clamp(18px,5vw,24px);font-weight:700;color:var(--accent)">${u.level}</div><div class="xs" style="color:var(--muted)">Level</div></div>
+      <div class="stat"><div style="font-size:clamp(18px,5vw,24px);font-weight:700;color:var(--gold)">${u.totalExp||0}</div><div class="xs" style="color:var(--muted)">Total EXP</div></div>
+      <div class="stat"><div style="font-size:clamp(18px,5vw,24px);font-weight:700;color:var(--success)">${u.score}</div><div class="xs" style="color:var(--muted)">Score</div></div>
+      <div class="stat"><div class="badge r${u.rank}" style="font-size:15px;padding:4px 12px">${u.rank}</div><div class="xs mt2" style="color:var(--muted)">Rank</div></div>
+    </div>
+  </div>`;
+}
+
+function sRanking(){
+  const on=String(S.cfg.enableRanking).toLowerCase()!=='false';
+  if(!on) return '<div class="card2 p6 tc"><p style="color:var(--muted)">ระบบอันดับปิดอยู่</p></div>';
+  const list=S.users.filter(u=>u.role==='student').sort((a,b)=>(+b.totalExp||0)-(+a.totalExp||0));
+  return `<h2 class="bold mb3" style="font-size:clamp(16px,4vw,20px)">🏆 อันดับนักผจญภัย</h2>
+  <div class="sy2">
+  ${list.map((s,i)=>`<div class="card2 p3 flex ic g3">
+    <div class="bold tc" style="width:28px;font-size:clamp(14px,4vw,20px);color:${i<3?'var(--gold)':'var(--muted)'};flex-shrink:0">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</div>
+    <div class="av" style="width:36px;height:36px;font-size:18px;flex-shrink:0">${s.avatar||'🧙‍♂️'}</div>
+    <div class="f1" style="min-width:0">
+      <div class="sm semi trunc">${s.displayName||s.name} <span class="badge r${s.rank} ml1">${s.rank}</span></div>
+      <div class="xs" style="color:var(--muted)">Lv.${s.level} · ${s.totalExp||0} EXP</div>
+    </div>
+    <div class="xs tr" style="flex-shrink:0"><div style="color:var(--success);font-weight:600">${s.score}</div><div style="color:var(--muted)">Score</div></div>
+  </div>`).join('')}
+  ${list.length===0?'<p class="tc" style="color:var(--muted);padding:32px">ยังไม่มีนักผจญภัย</p>':''}
+  </div>`;
+}
+
+// ============================================================
+// TEACHER LAYOUT
+// ============================================================
+function renderTeacher(){
+  const tabs=[{id:'overview',i:'dash',l:'Overview'},{id:'quests',i:'scroll',l:'จัดการเควส'},
+              {id:'review',i:'clip',l:'ตรวจงาน'},{id:'students',i:'users',l:'นักเรียน'},
+              {id:'rewards',i:'gift',l:'รางวัล'},{id:'settings',i:'cog',l:'ตั้งค่า'}];
+  const pend=S.subs.filter(s=>s.status==='pending').length;
+  let c='';
+  if(S.tTab==='overview') c=tOverview();
+  if(S.tTab==='quests')   c=tQuests();
+  if(S.tTab==='review')   c=tReview();
+  if(S.tTab==='students') c=tStudents();
+  if(S.tTab==='rewards')  c=tRewards();
+  if(S.tTab==='settings') c=tSettings();
+  return `<div style="display:flex;min-height:100vh;min-height:100dvh">
+  <aside class="sidebar" style="width:clamp(180px,20vw,220px);background:var(--card);border-right:1px solid var(--border);padding:var(--s4) var(--s3);flex-shrink:0;overflow-y:auto;padding-top:calc(var(--sat) + var(--s4))">
+    <div class="flex ic g2 mb4" style="padding:0 8px 12px;border-bottom:1px solid var(--border)">
+      <span style="font-size:22px">👑</span>
+      <div>
+        <div class="sm bold" style="color:var(--gold)">Guild Master</div>
+        <div class="xs" style="color:var(--muted)">admin</div>
+      </div>
+    </div>
+    ${tabs.map(t=>`<div class="nav ${S.tTab===t.id?'on':''}" onclick="S.tTab='${t.id}';render()">
+      ${ic(t.i,18)} <span class="f1">${t.l}</span>${t.id==='review'&&pend>0?`<span class="badge" style="background:var(--danger);color:#fff">${pend}</span>`:''}
+    </div>`).join('')}
+    <div class="nav mt3" onclick="logout()" style="color:var(--danger)">${ic('out',18)} <span>ออกจากระบบ</span></div>
+    <div class="mt4" style="padding:0 8px">
+      <div class="xs bold mb2" style="color:var(--muted)">API Status</div>
+      <div class="xs" style="color:${GAS_URL?'#4ade80':'#f87171'}">${GAS_URL?'🟢 Online':'🔴 Offline'}</div>
+      <button class="btn btn-sm btn-outline w100 mt2" style="justify-content:center" onclick="doRefresh()">${ic('ref',12)} รีเฟรช</button>
+    </div>
+  </aside>
+  <div style="flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:clamp(16px,3vw,28px);padding-bottom:calc(var(--mnav) + var(--sab) + 20px)" class="fin">${c}</div>
+  <div class="m-nav flex">
+    ${tabs.slice(0,5).map(t=>`<div class="m-tab ${S.tTab===t.id?'on':''}" onclick="S.tTab='${t.id}';render()">${ic(t.i,20)}<span>${t.l}</span></div>`).join('')}
+  </div>
+  </div>`;
+}
+function bindTeacher(){}
+
+function tOverview(){
+  const stu=S.users.filter(u=>u.role==='student');
+  const pend=S.subs.filter(s=>s.status==='pending').length;
+  const appr=S.subs.filter(s=>s.status==='approved').length;
+  return `<h2 style="font-size:clamp(16px,4vw,22px);font-weight:700;margin-bottom:16px">📊 ภาพรวม</h2>
+  <div class="stats-grid mb4">
+    <div class="stat glow"><div style="font-size:clamp(22px,5vw,32px);font-weight:700;color:var(--accent)">${stu.length}</div><div class="xs" style="color:var(--muted)">นักเรียน</div></div>
+    <div class="stat"><div style="font-size:clamp(22px,5vw,32px);font-weight:700;color:var(--gold)">${S.quests.length}</div><div class="xs" style="color:var(--muted)">เควส</div></div>
+    <div class="stat"><div style="font-size:clamp(22px,5vw,32px);font-weight:700;color:var(--warn)">${pend}</div><div class="xs" style="color:var(--muted)">รอตรวจ</div></div>
+    <div class="stat"><div style="font-size:clamp(22px,5vw,32px);font-weight:700;color:var(--success)">${appr}</div><div class="xs" style="color:var(--muted)">อนุมัติ</div></div>
+  </div>
+  ${pend>0?`<div class="card2 p4 mb4" style="border-color:var(--gold)">
+    <p class="semi" style="color:var(--gold)">⚠️ มี ${pend} งานรอตรวจ</p>
+    <button class="btn btn-sm btn-gold mt3" onclick="S.tTab='review';render()">ไปตรวจงาน →</button>
+  </div>`:''}
+  <h3 class="bold mb3" style="font-size:clamp(14px,3.5vw,18px)">🏆 Top 5</h3>
+  <div class="sy2">
+  ${stu.sort((a,b)=>(+b.totalExp||0)-(+a.totalExp||0)).slice(0,5).map((s,i)=>`<div class="card2 p3 flex ic g3">
+    <span class="bold" style="color:var(--gold);width:24px;text-align:center;flex-shrink:0">#${i+1}</span>
+    <div class="av" style="width:32px;height:32px;font-size:16px;flex-shrink:0">${s.avatar||'🧙‍♂️'}</div>
+    <div class="f1 sm semi trunc">${s.displayName||s.name}</div>
+    <span class="badge r${s.rank}">${s.rank}</span>
+    <span class="xs" style="color:var(--muted);flex-shrink:0">Lv.${s.level}</span>
+  </div>`).join('')}
+  ${stu.length===0?'<p class="xs" style="color:var(--muted)">ยังไม่มีนักเรียน</p>':''}
+  </div>`;
+}
+
+function tQuests(){
+  return `<div class="flex jb ic mb4 wrap g3">
+    <h2 style="font-size:clamp(16px,4vw,22px);font-weight:700">📜 จัดการเควส</h2>
+    <button class="btn btn-primary btn-sm" onclick="showAddQuest()">${ic('plus')} เพิ่มเควส</button>
+  </div>
+  <div class="sy2">
+  ${S.quests.map(q=>`<div class="card2 p4">
+    <div class="flex jb ib g3">
+      <div class="f1" style="min-width:0">
+        <span class="qt ${q.type}">${q.type}</span>
+        <h3 class="sm bold mt2" style="line-height:1.4">${q.title}</h3>
+        <p class="xs trunc" style="color:var(--muted);margin-top:4px">${q.desc}</p>
+        <div class="flex g3 xs mt2 wrap">
+          <span style="color:#4ade80">+${q.exp} EXP</span>
+          <span style="color:var(--gold)">+${q.point} PT</span>
+          <span style="color:var(--muted)">👥 ${jparse(q.participants,[]).length}/${q.maxP}</span>
+        </div>
+      </div>
+      <div class="flex g2" style="flex-shrink:0">
+        <button class="btn btn-sm btn-outline" onclick="showEditQuest(${q.id})" title="แก้ไข">${ic('edit')}</button>
+        <button class="btn btn-sm btn-danger" onclick="showDelQuest(${q.id})" title="ลบ">${ic('del')}</button>
+      </div>
+    </div>
+  </div>`).join('')}
+  </div>`;
+}
+
+function tReview(){
+  const pend=S.subs.filter(s=>s.status==='pending');
+  const done=S.subs.filter(s=>s.status!=='pending');
+  return `<h2 style="font-size:clamp(16px,4vw,22px);font-weight:700;margin-bottom:16px">📋 ตรวจงาน
+    <span class="badge ml1" style="background:var(--warn);color:#fff">${pend.length} รอตรวจ</span>
+  </h2>
+  ${pend.length===0?'<div class="card2 p6 tc"><p style="color:var(--muted)">ไม่มีงานรอตรวจ 🎉</p></div>':''}
+  <div class="sy3">
+  ${pend.map(s=>{
+    const q=S.quests.find(x=>Number(x.id)===Number(s.questId));
+    return `<div class="card2 p4 glow">
+      <div class="flex jb ib mb3 g2">
+        <div style="min-width:0">
+          <div class="bold trunc">${s.userId}</div>
+          <div class="xs" style="color:var(--muted)">เควส: ${q?q.title:'?'}</div>
+        </div>
+        <span class="badge" style="background:var(--warn);color:#fff;flex-shrink:0">⏳ รอตรวจ</span>
+      </div>
+      <p class="sm mb3" style="white-space:pre-wrap;line-height:1.6;word-break:break-word">${s.note||''}</p>
+      ${s.link?`<div class="xs mb3"><a href="${s.link}" target="_blank" rel="noopener" style="color:var(--accent);word-break:break-all">🔗 ${s.link}</a></div>`:''}
+      <div class="flex g2 wrap">
+        <button class="btn btn-sm btn-success" onclick="doApprove(Number(${s.id}))">${ic('ok')} อนุมัติ</button>
+        <button class="btn btn-sm btn-danger" onclick="showReject(Number(${s.id}))">${ic('x')} ส่งกลับ</button>
+      </div>
+    </div>`;
+  }).join('')}
+  </div>
+  ${done.length>0?`<h3 class="bold mt4 mb3" style="font-size:clamp(13px,3vw,16px)">ประวัติล่าสุด</h3>
+  <div class="sy2">${done.slice(-15).reverse().map(s=>{
+    const q=S.quests.find(x=>Number(x.id)===Number(s.questId));
+    return `<div class="card2 p3 flex jb ic g2">
+      <div class="sm f1 trunc"><strong>${s.userId}</strong> — ${q?q.title:'?'}</div>
+      <span class="badge" style="background:${s.status==='approved'?'#16a34a':'#dc2626'};color:#fff;flex-shrink:0">${s.status}</span>
+    </div>`;
+  }).join('')}</div>`:''}`;
+}
+
+function tStudents(){
+  const stu=S.users.filter(u=>u.role==='student').sort((a,b)=>(+b.totalExp||0)-(+a.totalExp||0));
+  return `<div class="flex jb ic mb4 wrap g3">
+    <h2 style="font-size:clamp(16px,4vw,22px);font-weight:700">👥 นักเรียน (${stu.length})</h2>
+    <button class="btn btn-sm btn-outline" onclick="exportCSV()">${ic('csv')} Export</button>
+  </div>
+  ${stu.length===0?'<div class="card2 p6 tc"><p style="color:var(--muted)">ยังไม่มีนักเรียน</p></div>':''}
+  <div class="ox">
+  <table style="min-width:480px">
+    <thead><tr>
+      <th>นักเรียน</th><th class="tc">Lv</th><th class="tc">Rank</th><th class="tc">EXP</th><th class="tc">Points</th><th class="tc">Score</th>
+    </tr></thead>
+    <tbody>
+    ${stu.map(s=>`<tr>
+      <td><span style="font-size:18px">${s.avatar||'🧙‍♂️'}</span> ${s.displayName||s.name}</td>
+      <td class="tc">${s.level}</td>
+      <td class="tc"><span class="badge r${s.rank}">${s.rank}</span></td>
+      <td class="tc">${s.totalExp||0}</td>
+      <td class="tc" style="color:var(--gold);font-weight:600">${s.points}</td>
+      <td class="tc" style="color:var(--success);font-weight:600">${s.score}</td>
+    </tr>`).join('')}
+    </tbody>
+  </table></div>`;
+}
+
+function tRewards(){
+  return `<div class="flex jb ic mb4 wrap g3">
+    <h2 style="font-size:clamp(16px,4vw,22px);font-weight:700">🎁 จัดการรางวัล</h2>
+    <button class="btn btn-primary btn-sm" onclick="showAddReward()">${ic('plus')} เพิ่มรางวัล</button>
+  </div>
+  <div class="reward-grid">
+  ${S.rewards.map(r=>`<div class="card2 p4 tc">
+    <div style="font-size:clamp(28px,8vw,40px);margin-bottom:8px;line-height:1">${r.icon}</div>
+    <h3 class="sm bold" style="line-height:1.3">${r.name}</h3>
+    <p class="xs mt2" style="color:var(--muted)">${r.cost} PT → +${r.value} Score</p>
+    <button class="btn btn-sm btn-danger mt3 w100" onclick="doDelReward(${r.id})">${ic('del')} ลบ</button>
+  </div>`).join('')}</div>`;
+}
+
+function tSettings(){
+  const c=S.cfg;
+  return `<h2 style="font-size:clamp(16px,4vw,22px);font-weight:700;margin-bottom:16px">⚙️ ตั้งค่าระบบ</h2>
+  <div class="card2 p4 sy3" style="max-width:560px">
+    <div>
+      <label class="xs semi" style="display:block;color:var(--muted);margin-bottom:6px">ชื่อระบบ</label>
+      <input class="input" id="cfgTitle" value="${c.appTitle||''}">
+    </div>
+    <div>
+      <label class="xs semi" style="display:block;color:var(--muted);margin-bottom:6px">EXP Multiplier</label>
+      <input class="input" id="cfgMult" type="number" step="0.1" min="0.1" max="5" value="${c.expMultiplier||1}" inputmode="decimal">
+    </div>
+    <div>
+      <label class="xs semi" style="display:block;color:var(--muted);margin-bottom:6px">🔗 GAS Web App URL</label>
+      <input class="input" id="cfgUrl" value="${GAS_URL}" placeholder="https://script.google.com/macros/s/.../exec" type="url" inputmode="url">
+      <div class="flex g2 mt2 wrap">
+        ${HARDCODED_URL
+          ? '<span class="xs" style="color:var(--success)">✅ ฝังใน index.html แล้ว — ทุก device ใช้ได้เลย</span>'
+          : '<span class="xs" style="color:var(--warn)">⚠️ เก็บใน browser นี้เท่านั้น — แนะนำให้ฝังใน index.html</span>'}
+      </div>
+      <div class="card2 p3 mt2 xs sy2" style="border-color:rgba(108,92,231,.3)">
+        <div class="bold" style="color:var(--accent)">📌 วิธีฝัง URL ให้ทุก device ใช้ได้เลย (ทำครั้งเดียว)</div>
+        <div style="color:var(--muted)">1. ดาวน์โหลด <strong style="color:var(--text)">index.html</strong> จาก Netlify (หรือใช้ไฟล์เดิม)</div>
+        <div style="color:var(--muted)">2. เปิดไฟล์ด้วย Notepad / TextEdit ค้นหาบรรทัด:</div>
+        <div style="background:#0d1225;padding:8px;border-radius:6px;font-family:monospace;color:#4ade80;word-break:break-all">const HARDCODED_URL = '';</div>
+        <div style="color:var(--muted)">3. แทนที่ด้วย URL ของคุณ:</div>
+        <div style="background:#0d1225;padding:8px;border-radius:6px;font-family:monospace;color:#4ade80;word-break:break-all" id="urlPreview">const HARDCODED_URL = '${GAS_URL||'https://script.google.com/macros/s/xxx/exec'}';</div>
+        <div style="color:var(--muted)">4. Upload ไฟล์ขึ้น Netlify ใหม่ → ทุกคนเปิดใช้ได้เลยไม่ต้องตั้งค่า</div>
+      </div>
+    </div>
+    <label class="flex ic g2 cp" style="padding:4px 0">
+      <input type="checkbox" id="cfgRw" ${String(c.enableRewards).toLowerCase()!=='false'?'checked':''} style="width:18px;height:18px;cursor:pointer">
+      <span class="sm">เปิดระบบแลกรางวัล</span>
+    </label>
+    <label class="flex ic g2 cp" style="padding:4px 0">
+      <input type="checkbox" id="cfgRk" ${String(c.enableRanking).toLowerCase()!=='false'?'checked':''} style="width:18px;height:18px;cursor:pointer">
+      <span class="sm">เปิดระบบอันดับ</span>
+    </label>
+    <div class="flex g2 wrap">
+      <button id="cfgSave" class="btn btn-primary" onclick="doSaveSettings()">${ic('save')} บันทึก</button>
+      <button class="btn btn-outline" onclick="doTestApi()">🔍 ทดสอบ API</button>
+      <button class="btn btn-gold" onclick="downloadBaked()" title="ดาวน์โหลด index.html ที่ฝัง URL แล้ว">⬇️ Export พร้อม URL</button>
+    </div>
+    <div id="cfgTest" class="xs hide" style="padding:8px;border-radius:6px;background:rgba(255,255,255,.05)"></div>
+  </div>
+  <div class="card2 p4 mt4" style="max-width:560px">
+    <h3 class="bold mb3" style="font-size:clamp(13px,3.5vw,16px)">📖 วิธีตั้งค่า</h3>
+    <ol style="color:var(--muted);font-size:var(--fsm);line-height:2;padding-left:4px;list-style:none">
+      <li>1. Google Sheets → Extensions → Apps Script → วาง <strong style="color:var(--text)">Code.gs</strong></li>
+      <li>2. รัน ▶ <strong style="color:var(--text)">setupDatabase</strong></li>
+      <li>3. Deploy → New Deployment → Web App → Execute as: <strong style="color:var(--text)">Me</strong> → Access: <strong style="color:var(--text)">Anyone</strong></li>
+      <li>4. Copy URL → วางในช่องด้านบน → กด บันทึก</li>
+      <li>5. กด 🔍 ทดสอบ API → ขึ้น ✅ = พร้อมใช้งาน</li>
+    </ol>
+  </div>`;
+}
+
+// ============================================================
+// STUDENT ACTIONS
+// ============================================================
+async function doLogin(){
+  const un=document.getElementById('lUser')?.value.trim();
+  const pw=document.getElementById('lPass')?.value;
+  const err=document.getElementById('lErr');
+  const btn=document.getElementById('lBtn');
+  if(!un||!pw){showErr(err,'กรุณากรอก Username และ Password');return;}
+  // admin shortcut (ไม่ต้อง API)
+  if(un==='admin'&&pw==='admin123'){
+    S.user={name:'admin',role:'teacher',avatar:'👑',displayName:'Guild Master'};
+    S.role='teacher';S.page='app';
+    toast('ยินดีต้อนรับ Guild Master! 👑');render();return;
+  }
+  if(!GAS_URL){showErr(err,'กรุณาตั้งค่า GAS URL ก่อน (<span class="cp" style="text-decoration:underline" onclick="showUrlSetup()">ตั้งค่า</span>)');err.innerHTML=err.textContent;return;}
+  setBtn(btn,'กำลังเข้าสู่ระบบ...');
+  try{
+    const r=await api({action:'login',name:un,password:String(pw)});
+    if(r.ok){
+      if(r.role==='teacher'){S.user={name:'admin',role:'teacher',avatar:'👑',displayName:'Guild Master'};S.role='teacher';}
+      else{S.user=normUser(r.user);S.role='student';}
+      S.page='app';
+      // โหลด state ใหม่
+      try{const d=await api({action:'getState'});if(d.ok)applyState(d);}catch(_){}
+      if(S.role==='student'){const f=S.users.find(u=>u.name===S.user.name);if(f)S.user=f;}
+      toast('ยินดีต้อนรับ '+(S.user.displayName||S.user.name)+' ⚔️');render();
+    }else{showErr(err,r.error||'เข้าสู่ระบบไม่สำเร็จ');resetBtn(btn,ic('login')+' เข้าสู่ระบบ');}
+  }catch(e){showErr(err,'⚠️ '+e.message);resetBtn(btn,ic('login')+' เข้าสู่ระบบ');}
+}
+
+async function doRegister(){
+  const un=document.getElementById('rUser')?.value.trim();
+  const pw=document.getElementById('rPass')?.value;
+  const pw2=document.getElementById('rPass2')?.value;
+  const err=document.getElementById('rErr');
+  const btn=document.getElementById('rBtn');
+  const resetReg=()=>resetBtn(btn,ic('reg')+' สมัครสมาชิก');
+  // Validate
+  if(!un||un.length<2){showErr(err,'Username ต้องมีอย่างน้อย 2 ตัวอักษร');return;}
+  if(!pw||pw.length<4){showErr(err,'Password ต้องมีอย่างน้อย 4 ตัวอักษร');return;}
+  if(pw!==pw2){showErr(err,'Password ไม่ตรงกัน');return;}
+  if(un==='admin'){showErr(err,'ชื่อนี้ใช้ไม่ได้');return;}
+  if(!GAS_URL){showErr(err,'กรุณาตั้งค่า GAS URL ก่อน — ไปที่ Settings');return;}
+  setBtn(btn,'กำลังสมัคร...');
+  try {
+    // Step 1: Register
+    const r = await api({action:'register',name:un,password:String(pw),displayName:un});
+    if(!r.ok){ showErr(err,r.error||'สมัครไม่สำเร็จ'); resetReg(); return; }
+    toast('สมัครสำเร็จ! กำลังเข้าสู่ระบบ...');
+    // Step 2: Auto-login — handle all GAS response formats
+    let loginOk=false;
+    try {
+      const r2=await api({action:'login',name:un,password:String(pw)});
+      if(r2.ok&&r2.user){ S.user=normUser(r2.user); S.role='student'; loginOk=true; }
+      else if(r2.ok){ S.user={name:un,displayName:un,role:'student',avatar:'🧙',level:1,exp:0,totalExp:0,points:0,score:0,rank:'E',completedQuests:[]}; S.role='student'; loginOk=true; }
+    } catch(_) {
+      // login API failed — create temp user
+      S.user={name:un,displayName:un,role:'student',avatar:'🧙',level:1,exp:0,totalExp:0,points:0,score:0,rank:'E',completedQuests:[]};
+      S.role='student'; loginOk=true;
+    }
+    if(!loginOk){ toast('สมัครสำเร็จ! กรุณา Login ด้วยบัญชีที่สร้าง'); S.page='login'; render(); return; }
+    // Step 3: Load state (non-blocking)
+    try { const d=await api({action:'getState'}); if(d.ok){ applyState(d); const f=S.users.find(u=>u.name===S.user.name); if(f)S.user=f; } } catch(_){}
+    S.page='app';
+    toast('ยินดีต้อนรับ '+(S.user.displayName||S.user.name)+' นักผจญภัย! ⚔️');
+    render();
+  } catch(e) {
+    showErr(err,'⚠️ เชื่อมต่อไม่ได้: '+e.message);
+    resetReg();
+  }
+}
+
+async function doAccept(qid){
+  const btn=document.getElementById('aq'+qid);
+  const q=S.quests.find(x=>Number(x.id)===Number(qid));
+  // ตรวจ client-side ก่อน API
+  if(q){
+    const parts=jparse(q.participants,[]);
+    if(parts.map(String).includes(String(S.user.name))){toast('รับเควสนี้แล้ว','warn');return;}
+    if(parts.length>=q.maxP){toast('เควสเต็มแล้ว','warn');return;}
+  }
+  if(!GAS_URL){toast('กรุณาตั้งค่า GAS URL','warn');if(btn)resetBtn(btn,'รับเควส');return;}
+  if(btn)setBtn(btn,'รอสักครู่...');
+  try{
+    const r=await api({action:'acceptQuest',userId:S.user.name,questId:qid});
+    if(r.ok){
+      // อัปเดต local state
+      if(q){const p=jparse(q.participants,[]);if(!p.map(String).includes(String(S.user.name))){p.push(S.user.name);q.participants=p;}}
+      toast('รับเควสสำเร็จ! ⚔️');render();
+    }else{toast(r.error||'เกิดข้อผิดพลาด','err');if(btn)resetBtn(btn,'รับเควส');}
+  }catch(e){toast('เชื่อมต่อไม่ได้: '+e.message,'err');if(btn)resetBtn(btn,'รับเควส');}
+}
+
+async function doSubmit(){
+  const qid=+document.getElementById('sqId')?.value;
+  const note=document.getElementById('sqNote')?.value.trim();
+  const link=document.getElementById('sqLink')?.value.trim();
+  const err=document.getElementById('sqErr');
+  const btn=document.getElementById('sqBtn');
+  if(!note){showErr(err,'กรุณากรอกรายละเอียด');return;}
+  // ตรวจ pending ซ้ำ client-side ก่อนเรียก API
+  const alreadyPending=S.subs.some(s=>
+    String(s.userId)===String(S.user.name)&&
+    Number(s.questId)===Number(qid)&&
+    s.status==='pending'
+  );
+  if(alreadyPending){showErr(err,'มีงานรอตรวจสำหรับเควสนี้อยู่แล้ว — รอครูตรวจก่อน');return;}
+  if(!GAS_URL){showErr(err,'กรุณาตั้งค่า GAS URL ก่อน');return;}
+  setBtn(btn,'กำลังส่ง...');
+  try{
+    const r=await api({action:'submitQuest',userId:S.user.name,questId:qid,note,link:link||''});
+    if(r.ok){toast('ส่งหลักฐานสำเร็จ! รอครูตรวจ 📤');await doRefresh();}
+    else{showErr(err,r.error||'เกิดข้อผิดพลาด');resetBtn(btn,ic('send')+' ส่งหลักฐาน');}
+  }catch(e){showErr(err,'⚠️ '+e.message);resetBtn(btn,ic('send')+' ส่งหลักฐาน');}
+}
+
+async function doRedeem(rid){
+  if(!GAS_URL){toast('กรุณาตั้งค่า GAS URL','warn');return;}
+  try{
+    const r=await api({action:'redeemReward',userId:S.user.name,rewardId:rid});
+    if(r.ok){toast('แลกสำเร็จ! 🎉');await doRefresh();}
+    else toast(r.error||'เกิดข้อผิดพลาด','err');
+  }catch(e){toast('⚠️ '+e.message,'err');}
+}
+
+async function doAvatar(a){
+  S.user.avatar=a;
+  const u=S.users.find(x=>x.name===S.user.name);if(u)u.avatar=a;
+  render();
+  if(GAS_URL)try{await api({action:'updatePlayer',name:S.user.name,avatar:a});}catch(_){}
+}
+
+async function doProfile(){
+  const dn=document.getElementById('pName')?.value.trim()||S.user.name;
+  const bio=document.getElementById('pBio')?.value||'';
+  const btn=document.getElementById('pBtn');
+  setBtn(btn,'กำลังบันทึก...');
+  S.user.displayName=dn;S.user.bio=bio;
+  const u=S.users.find(x=>x.name===S.user.name);if(u){u.displayName=dn;u.bio=bio;}
+  if(GAS_URL)try{await api({action:'updatePlayer',name:S.user.name,displayName:dn,bio});}catch(_){}
+  toast('บันทึกโปรไฟล์สำเร็จ ✨');resetBtn(btn,ic('save')+' บันทึก');render();
+}
+
+// ============================================================
+// TEACHER ACTIONS
+// ============================================================
+async function doApprove(sid){
+  if(!GAS_URL){toast('กรุณาตั้งค่า GAS URL','warn');return;}
+  try{
+    const r=await api({action:'approveSubmission',submissionId:sid});
+    if(r.ok){toast('อนุมัติสำเร็จ! ✅');await doRefresh();}
+    else toast(r.error||'เกิดข้อผิดพลาด','err');
+  }catch(e){toast('⚠️ '+e.message,'err');}
+}
+
+function showReject(sid){
+  modal(`<h3 class="bold lg mb3">❌ ส่งกลับแก้ไข</h3>
+  <div class="sy3">
+    <div><label class="xs semi mb1" style="display:block;color:var(--muted)">เหตุผล (ไม่บังคับ)</label>
+      <textarea class="input" id="rjNote" placeholder="บอกนักเรียนว่าต้องแก้อะไร..."></textarea></div>
+    <div class="flex g2">
+      <button class="btn btn-danger" onclick="doReject(${sid})">ส่งกลับ</button>
+      <button class="btn btn-outline" onclick="closeModal()">ยกเลิก</button>
+    </div>
+  </div>`);
+}
+async function doReject(sid){
+  const note=document.getElementById('rjNote')?.value||'';
+  closeModal();
+  if(!GAS_URL){toast('กรุณาตั้งค่า GAS URL','warn');return;}
+  try{
+    const r=await api({action:'rejectSubmission',submissionId:sid,reviewNote:note});
+    if(r.ok){toast('ส่งกลับแล้ว','warn');await doRefresh();}
+    else toast(r.error,'err');
+  }catch(e){toast('⚠️ '+e.message,'err');}
+}
+
+function showAddQuest(){
+  modal(`<h3 class="bold lg mb3">➕ เพิ่มเควสใหม่</h3>
+  <div class="sy3">
+    <div><label class="xs semi mb1" style="display:block;color:var(--muted)">ชื่อเควส</label><input class="input" id="aqT"></div>
+    <div><label class="xs semi mb1" style="display:block;color:var(--muted)">รายละเอียด</label><textarea class="input" id="aqD"></textarea></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div><label class="xs semi mb1" style="display:block;color:var(--muted)">EXP</label><input class="input" id="aqE" type="number" value="10" min="1"></div>
+      <div><label class="xs semi mb1" style="display:block;color:var(--muted)">Points</label><input class="input" id="aqP" type="number" value="5" min="1"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div><label class="xs semi mb1" style="display:block;color:var(--muted)">จำนวนสูงสุด</label><input class="input" id="aqM" type="number" value="30" min="1"></div>
+      <div><label class="xs semi mb1" style="display:block;color:var(--muted)">ประเภท</label>
+        <select class="input" id="aqTy">
+          <option value="daily">daily</option><option value="learning">learning</option>
+          <option value="challenge">challenge</option><option value="social">social</option>
+        </select></div>
+    </div>
+    <button id="aqBtn" class="btn btn-primary w100 jc" onclick="doAddQuest()">เพิ่มเควส</button>
+  </div>`);
+}
+async function doAddQuest(){
+  const t=document.getElementById('aqT')?.value.trim();
+  if(!t){toast('กรุณาใส่ชื่อเควส','err');return;}
+  const btn=document.getElementById('aqBtn');setBtn(btn,'กำลังเพิ่ม...');
+  try{
+    const r=await api({action:'addQuest',title:t,desc:document.getElementById('aqD').value||'',
+      exp:+document.getElementById('aqE').value,point:+document.getElementById('aqP').value,
+      maxP:+document.getElementById('aqM').value,type:document.getElementById('aqTy').value});
+    if(r.ok){toast('เพิ่มเควสสำเร็จ!');closeModal();await doRefresh();}
+    else{toast(r.error,'err');resetBtn(btn,'เพิ่มเควส');}
+  }catch(e){toast('⚠️ '+e.message,'err');resetBtn(btn,'เพิ่มเควส');}
+}
+
+function showEditQuest(qid){
+  const q=S.quests.find(x=>Number(x.id)===Number(qid));if(!q)return;
+  modal(`<h3 class="bold lg mb3">✏️ แก้ไขเควส</h3>
+  <div class="sy3">
+    <div><label class="xs semi mb1" style="display:block;color:var(--muted)">ชื่อเควส</label><input class="input" id="eqT" value="${q.title}"></div>
+    <div><label class="xs semi mb1" style="display:block;color:var(--muted)">รายละเอียด</label><textarea class="input" id="eqD">${q.desc}</textarea></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div><label class="xs semi mb1" style="display:block;color:var(--muted)">EXP</label><input class="input" id="eqE" type="number" value="${q.exp}" min="1"></div>
+      <div><label class="xs semi mb1" style="display:block;color:var(--muted)">Points</label><input class="input" id="eqP" type="number" value="${q.point}" min="1"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div><label class="xs semi mb1" style="display:block;color:var(--muted)">จำนวนสูงสุด</label><input class="input" id="eqM" type="number" value="${q.maxP}" min="1"></div>
+      <div><label class="xs semi mb1" style="display:block;color:var(--muted)">ประเภท</label>
+        <select class="input" id="eqTy">
+          <option value="daily" ${q.type==='daily'?'selected':''}>daily</option>
+          <option value="learning" ${q.type==='learning'?'selected':''}>learning</option>
+          <option value="challenge" ${q.type==='challenge'?'selected':''}>challenge</option>
+          <option value="social" ${q.type==='social'?'selected':''}>social</option>
+        </select></div>
+    </div>
+    <button id="eqBtn" class="btn btn-primary w100 jc" onclick="doEditQuest(${qid})">บันทึก</button>
+  </div>`);
+}
+async function doEditQuest(qid){
+  const btn=document.getElementById('eqBtn');setBtn(btn,'กำลังบันทึก...');
+  try{
+    const r=await api({action:'editQuest',id:qid,
+      title:document.getElementById('eqT').value,desc:document.getElementById('eqD').value,
+      exp:+document.getElementById('eqE').value,point:+document.getElementById('eqP').value,
+      maxP:+document.getElementById('eqM').value,type:document.getElementById('eqTy').value});
+    if(r.ok){toast('แก้ไขสำเร็จ!');closeModal();await doRefresh();}
+    else{toast(r.error,'err');resetBtn(btn,'บันทึก');}
+  }catch(e){toast('⚠️ '+e.message,'err');resetBtn(btn,'บันทึก');}
+}
+
+function showDelQuest(qid){
+  const q=S.quests.find(x=>Number(x.id)===Number(qid));
+  modal(`<h3 class="bold lg mb3">🗑️ ลบเควส</h3>
+  <p class="sm mb4" style="color:var(--muted)">ลบ "<strong>${q?.title||qid}</strong>"?</p>
+  <div class="flex g2">
+    <button class="btn btn-danger" id="dqBtn" onclick="doDelQuest(${qid})">ลบ</button>
+    <button class="btn btn-outline" onclick="closeModal()">ยกเลิก</button>
+  </div>`);
+}
+async function doDelQuest(qid){
+  const btn=document.getElementById('dqBtn');setBtn(btn,'กำลังลบ...');
+  try{
+    const r=await api({action:'deleteQuest',id:qid});
+    if(r.ok){toast('ลบเควสแล้ว');closeModal();await doRefresh();}
+    else{toast(r.error,'err');resetBtn(btn,'ลบ');}
+  }catch(e){toast('⚠️ '+e.message,'err');resetBtn(btn,'ลบ');}
+}
+
+function showAddReward(){
+  modal(`<h3 class="bold lg mb3">➕ เพิ่มรางวัล</h3>
+  <div class="sy3">
+    <div><label class="xs semi mb1" style="display:block;color:var(--muted)">ชื่อรางวัล</label><input class="input" id="arN"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div><label class="xs semi mb1" style="display:block;color:var(--muted)">ราคา (PT)</label><input class="input" id="arC" type="number" value="100" min="1"></div>
+      <div><label class="xs semi mb1" style="display:block;color:var(--muted)">Score</label><input class="input" id="arV" type="number" value="10" min="1"></div>
+    </div>
+    <div><label class="xs semi mb1" style="display:block;color:var(--muted)">Icon (emoji)</label><input class="input" id="arI" value="🎁"></div>
+    <button id="arBtn" class="btn btn-primary w100 jc" onclick="doAddReward()">เพิ่มรางวัล</button>
+  </div>`);
+}
+async function doAddReward(){
+  const n=document.getElementById('arN')?.value.trim();
+  if(!n){toast('กรุณาใส่ชื่อรางวัล','err');return;}
+  const btn=document.getElementById('arBtn');setBtn(btn,'กำลังเพิ่ม...');
+  try{
+    const r=await api({action:'addReward',name:n,cost:+document.getElementById('arC').value,
+      value:+document.getElementById('arV').value,icon:document.getElementById('arI').value||'🎁'});
+    if(r.ok){toast('เพิ่มรางวัลสำเร็จ!');closeModal();await doRefresh();}
+    else{toast(r.error,'err');resetBtn(btn,'เพิ่มรางวัล');}
+  }catch(e){toast('⚠️ '+e.message,'err');resetBtn(btn,'เพิ่มรางวัล');}
+}
+async function doDelReward(rid){
+  if(!confirm('ลบรางวัลนี้?'))return;
+  try{
+    const r=await api({action:'deleteReward',id:rid});
+    if(r.ok){toast('ลบรางวัลแล้ว');await doRefresh();}
+    else toast(r.error,'err');
+  }catch(e){toast('⚠️ '+e.message,'err');}
+}
+
+async function doSaveSettings(){
+  const url=document.getElementById('cfgUrl')?.value.trim();
+  GAS_URL=url;
+  localStorage.setItem('sag_url',url);
+  const btn=document.getElementById('cfgSave');setBtn(btn,'กำลังบันทึก...');
+  if(GAS_URL){
+    try{
+      const r=await api({action:'saveConfig',
+        appTitle:document.getElementById('cfgTitle').value,
+        expMultiplier:+document.getElementById('cfgMult').value||1,
+        enableRewards:document.getElementById('cfgRw').checked,
+        enableRanking:document.getElementById('cfgRk').checked});
+      if(r.ok){toast('บันทึกสำเร็จ ✅');await doRefresh();}
+      else toast(r.error,'err');
+    }catch(e){toast('⚠️ '+e.message,'err');}
+  }else{
+    toast('บันทึก URL ไว้ใน browser แล้ว — reload เพื่อเชื่อมต่อ','warn');
+  }
+  resetBtn(btn,ic('save')+' บันทึก');
+}
+
+async function doTestApi(){
+  const url=document.getElementById('cfgUrl')?.value.trim();
+  const el=document.getElementById('cfgTest');
+  if(!url){el.textContent='⚠️ กรุณากรอก URL ก่อน';el.style.color='var(--warn)';el.classList.remove('hide');return;}
+  el.textContent='⏳ กำลังทดสอบ...';el.style.color='var(--warn)';el.classList.remove('hide');
+  const saved=GAS_URL;GAS_URL=url;
+  try{
+    const r=await api({action:'ping'});
+    el.textContent=r.ok?'✅ เชื่อมต่อสำเร็จ! API พร้อมใช้งาน':'⚠️ API ตอบกลับ: '+JSON.stringify(r);
+    el.style.color=r.ok?'#4ade80':'var(--warn)';
+  }catch(e){el.textContent='❌ '+e.message;el.style.color='var(--danger)';}
+  GAS_URL=saved;
+}
+
+function showUrlSetup(){
+  modal(`<h3 class="bold lg mb3">⚙️ ตั้งค่า GAS URL</h3>
+  <p class="xs mb3" style="color:var(--muted)">วาง URL จาก Google Apps Script เพื่อเชื่อมต่อกับ Google Sheets</p>
+  <div class="sy3">
+    <input class="input" id="quickUrl" value="${GAS_URL}" placeholder="https://script.google.com/macros/s/.../exec">
+    <div id="quickErr" class="xs hide" style="color:var(--danger)"></div>
+    <button id="quickBtn" class="btn btn-primary w100 jc" onclick="doQuickSetUrl()">บันทึกและเชื่อมต่อ</button>
+  </div>`);
+}
+async function doQuickSetUrl(){
+  const url=(document.getElementById('quickUrl')?.value||'').trim();
+  const err=document.getElementById('quickErr');
+  if(!url){showErr(err,'กรุณากรอก URL');return;}
+  if(!url.startsWith('https://')){showErr(err,'URL ต้องขึ้นต้นด้วย https://');return;}
+  GAS_URL=url; localStorage.setItem('sag_url',url);
+  const btn=document.getElementById('quickBtn');
+  setBtn(btn,'กำลังทดสอบ...');
+  try{
+    const d=await api({action:'getState'});
+    if(d.ok){
+      applyState(d);
+      setDb('on');
+      toast('เชื่อมต่อสำเร็จ! ✅');
+      closeModal();
+      render();
+      // แจ้งเตือนให้ export ไฟล์
+      setTimeout(()=>toast('💡 ไปที่ Settings → Export พร้อม URL เพื่อให้ทุก device ใช้ได้เลย','warn'),2000);
+    }else{
+      showErr(err,'GAS ตอบกลับ error: '+(d.error||'ไม่ทราบ'));
+      resetBtn(btn,'บันทึกและเชื่อมต่อ');
+    }
+  }catch(e){
+    showErr(err,'⚠️ '+e.message+'<br><span style="color:var(--muted)">ตรวจสอบว่า Deploy GAS ใหม่และ Access=Anyone</span>');
+    err.innerHTML=err.innerHTML; // allow HTML
+    resetBtn(btn,'บันทึกและเชื่อมต่อ');
+  }
+}
+
+// ดาวน์โหลด index.html ที่ฝัง GAS URL ไว้แล้ว — ทุก device ใช้ได้ทันที
+function downloadBaked(){
+  try {
+    var url = (document.getElementById('cfgUrl') ? document.getElementById('cfgUrl').value : '').trim() || GAS_URL;
+    if(!url){ toast('กรุณากรอก GAS URL ก่อน','err'); return; }
+    if(!url.startsWith('https://')){
+      toast('URL ไม่ถูกต้อง — ต้องเริ่มด้วย https://','err'); return;
+    }
+
+    // ดาวน์โหลด config.json
+    var cfg = JSON.stringify({gasUrl: url}, null, 2);
+    var cfgBlob = new Blob([cfg], {type:'application/json;charset=utf-8'});
+    var cfgA = document.createElement('a');
+    cfgA.href = URL.createObjectURL(cfgBlob);
+    cfgA.download = 'config.json';
+    document.body.appendChild(cfgA);
+    cfgA.click();
+    document.body.removeChild(cfgA);
+    setTimeout(function(){ URL.revokeObjectURL(cfgA.href); }, 1000);
+
+    // ดาวน์โหลด index.html ที่ฝัง URL
+    var src = document.documentElement.outerHTML;
+    var safeUrl = url.replace(/'/g, "\\'");
+    var baked = /const HARDCODED_URL = '[^']*';/.test(src)
+      ? src.replace(/const HARDCODED_URL = '[^']*';/, "const HARDCODED_URL = '" + safeUrl + "';")
+      : src;
+    var blob = new Blob([baked], {type:'text/html;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'index.html';
+    document.body.appendChild(a);
+    setTimeout(function(){
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+    }, 300);
+
+    // แสดงขั้นตอน
+    var html = '<h3 class="bold lg mb3">\u2705 ดาวน์โหลดสำเร็จ!</h3>' +
+      '<div class="sy3 sm" style="color:var(--muted)">' +
+      '<p>ได้รับไฟล์ 2 ไฟล์: <strong style="color:var(--text)">index.html</strong> และ <strong style="color:var(--text)">config.json</strong></p>' +
+      '<div class="card2 p3 sy2 xs">' +
+      '<div class="bold" style="color:var(--accent)">วิธี Upload ขึ้น Netlify:</div>' +
+      '<div>1. สร้างโฟลเดอร์ใหม่ ชื่ออะไรก็ได้ เช่น <strong style="color:var(--text)">sag</strong></div>' +
+      '<div>2. วาง <strong style="color:var(--text)">index.html</strong> และ <strong style="color:var(--text)">config.json</strong> ลงในโฟลเดอร์</div>' +
+      '<div>3. ไปที่ <a href="https://app.netlify.com/drop" target="_blank" style="color:var(--accent)">app.netlify.com/drop</a></div>' +
+      '<div>4. ลากโฟลเดอร์ทั้งโฟลเดอร์วางลง</div>' +
+      '<div>5. ทุก device เปิด Netlify URL ได้เลย ไม่ต้องตั้งค่าอีก \u2705</div>' +
+      '</div></div>' +
+      '<button class="btn btn-primary mt3" onclick="closeModal()">รับทราบ</button>';
+    modal(html);
+  } catch(e) {
+    toast('เกิดข้อผิดพลาด: ' + e.message, 'err');
+  }
+}
+
+function exportCSV(){
+  const stu=S.users.filter(u=>u.role==='student');
+  const rows=[['Name','DisplayName','Level','TotalEXP','Points','Score','Rank'],
+    ...stu.map(s=>[s.name,s.displayName||s.name,s.level,s.totalExp||0,s.points,s.score,s.rank])];
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent(rows.map(r=>r.join(',')).join('\n'));
+  a.download='students.csv';a.click();toast('Export สำเร็จ 📥');
+}
+
+function logout(){
+  S.user=null; S.role=null; S.page='login';
+  S.teacherTab='overview'; S.studentTab='quests';
+  // clear sensitive data
+  S.subs=[]; 
+  render();
+}
+
+// ============================================================
+// HELPERS
+// ============================================================
+function showErr(el,msg){if(!el)return;el.innerHTML=msg;el.classList.remove('hide');}
+function setBtn(btn,txt){if(btn){btn.disabled=true;btn.innerHTML=txt;}}
+function resetBtn(btn,html){if(btn){btn.disabled=false;btn.innerHTML=html;}}
+
+// ============================================================
+// STARS
+// ============================================================
+function makeStars(){
+  const c=document.getElementById('stars');if(!c)return;
+  for(let i=0;i<60;i++){
+    const s=document.createElement('div');s.className='star';
+    s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';
+    s.style.animationDelay=Math.random()*3+'s';
+    const z=(1+Math.random()*2)+'px';s.style.width=z;s.style.height=z;
+    c.appendChild(s);
+  }
+}
+
+// ============================================================
+// START
+// ============================================================
+boot();
+</script>
+</body>
+</html>
